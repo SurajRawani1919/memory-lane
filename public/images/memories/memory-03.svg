@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="Placeholder photo">
+  <rect width="1000" height="1000" fill="#F5EEDC"/>
+  <circle cx="340" cy="300" r="110" fill="#D9B98A" opacity="0.55"/>
+  <path d="M0 680 C 220 540, 420 660, 600 600 S 900 520, 1000 620 V 1000 H 0 Z" fill="#E9D9B8"/>
+  <path d="M0 800 C 300 700, 550 840, 1000 730 V 1000 H 0 Z" fill="#C6A66B" opacity="0.7"/>
+  <rect x="30" y="30" width="940" height="940" fill="none" stroke="#5C463A" stroke-opacity="0.28" stroke-width="3" stroke-dasharray="14 12" rx="10"/>
+  <g transform="translate(500 470)" text-anchor="middle" fill="#5C463A">
+    <text y="-36" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="9" opacity="0.8">PLACEHOLDER PHOTO</text>
+    <text y="34" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-style="italic">Memory 03</text>
+    <text y="92" font-family="Georgia, 'Times New Roman', serif" font-size="28" opacity="0.75">Replace with your own photograph</text>
+  </g>
+</svg>

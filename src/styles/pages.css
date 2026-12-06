@@ -1,0 +1,577 @@
+/* Page-specific layout: cover, home, quiz and the final letter. */
+
+/* ── Welcome (the cover) ──────────────────────────────── */
+
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: var(--bg);
+  background-image: var(--paper);
+}
+
+.welcome__inner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 4rem 1.75rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse 70% 55% at 50% 40%, rgba(223, 169, 163, 0.16), transparent 70%);
+}
+
+.welcome__frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(198, 166, 107, 0.55);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.welcome__frame::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(198, 166, 107, 0.25);
+  border-radius: 2px;
+}
+
+.welcome__sprig {
+  --w: clamp(84px, 15vw, 160px);
+  position: absolute;
+  width: var(--w);
+  opacity: 0.85;
+}
+
+.welcome__sprig--top {
+  top: calc(var(--w) * -1.667 + 10px);
+  left: calc(var(--w) * -0.5 + 10px);
+}
+
+.welcome__sprig--bottom {
+  right: calc(var(--w) * -0.5 + 10px);
+  bottom: 10px;
+}
+
+.welcome__content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  max-width: 600px;
+  text-align: center;
+}
+
+.welcome__content h1 {
+  font-size: clamp(2.6rem, 10vw, 5rem);
+  line-height: 1.02;
+}
+
+.welcome__supporting {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 3.4vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--text-soft);
+}
+
+.welcome__content .divider {
+  margin-top: 0.25rem;
+}
+
+.welcome__greeting {
+  margin-top: 0.4rem;
+  font-size: clamp(2rem, 6vw, 2.5rem);
+  color: var(--brown);
+}
+
+.welcome__description {
+  max-width: 46ch;
+  margin-bottom: 0.9rem;
+}
+
+.welcome__footnote {
+  margin-top: 0.6rem;
+  font-size: 1.5rem;
+  color: var(--text-soft);
+}
+
+/* ── Home ─────────────────────────────────────────────── */
+
+.home-hero {
+  display: grid;
+  gap: 2.25rem;
+  text-align: center;
+}
+
+.home-hero__text {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.home-hero__text h1 {
+  font-size: clamp(2.4rem, 6.4vw, 3.9rem);
+  font-style: italic;
+  font-weight: 500;
+  white-space: pre-line; /* a line break in siteConfig becomes a line break here */
+}
+
+.home-hero__text .button-row {
+  margin-top: 0.5rem;
+}
+
+.home-hero__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  padding-inline: 0.5rem;
+}
+
+.home-hero__photos--right {
+  margin-top: -1rem;
+}
+
+.home-hero__photos .polaroid__caption {
+  font-size: 1.15rem;
+}
+
+@media (min-width: 1024px) {
+  .home-hero {
+    grid-template-columns: 205px minmax(0, 1fr) 205px;
+    align-items: center;
+    gap: 2.5rem;
+    min-height: min(640px, calc(100vh - var(--nav-height) - 10rem));
+  }
+
+  .home-hero__text {
+    order: 2;
+  }
+
+  .home-hero__photos {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    max-width: 205px;
+    margin-top: 0;
+    padding: 0;
+  }
+
+  .home-hero__photos--left {
+    order: 1;
+    justify-self: start;
+  }
+
+  .home-hero__photos--right {
+    order: 3;
+    justify-self: end;
+  }
+
+  .home-hero__photos--left .polaroid:nth-child(2),
+  .home-hero__photos--right .polaroid:nth-child(1) {
+    margin-left: 2.25rem;
+  }
+}
+
+.chapters {
+  display: grid;
+  gap: 1rem;
+}
+
+.chapters > li {
+  display: flex;
+}
+
+@media (min-width: 600px) {
+  .chapters {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 940px) {
+  .chapters {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.chapter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    border-color 0.3s;
+}
+
+.chapter-card:hover,
+.chapter-card:focus-visible {
+  border-color: var(--gold);
+  box-shadow: var(--shadow);
+  transform: translateY(-4px);
+}
+
+.chapter-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+  color: var(--rose-deep);
+}
+
+.chapter-card__number {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--gold-deep);
+}
+
+.chapter-card__title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--brown);
+}
+
+.chapter-card__blurb {
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+.chapter-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brown);
+  transition: gap 0.3s var(--ease);
+}
+
+.chapter-card:hover .chapter-card__cta {
+  gap: 0.75rem;
+}
+
+.home-note {
+  padding: clamp(2.5rem, 7vw, 4rem) 0;
+  background: var(--bg-alt);
+  border-block: 1px solid var(--border);
+}
+
+/* the note is the last thing on the page, so let it meet the footer */
+.page:has(> .home-note:last-child) {
+  padding-bottom: 0;
+}
+
+.home-note__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 4vw, 2.5rem);
+}
+
+.home-note__sprig {
+  width: clamp(34px, 8vw, 56px);
+}
+
+.home-note__text {
+  font-size: clamp(1.9rem, 6vw, 3rem);
+  text-align: center;
+  color: var(--brown);
+}
+
+/* ── Quiz ─────────────────────────────────────────────── */
+
+.quiz-card {
+  position: relative;
+  padding: clamp(1.4rem, 5vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.quiz-card__question {
+  margin: 1.75rem 0 1.5rem;
+  font-size: clamp(1.6rem, 4.6vw, 2.1rem);
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .quiz-options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.quiz-options > li {
+  display: flex;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  min-height: 60px;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--text);
+  transition:
+    border-color 0.25s,
+    background-color 0.25s,
+    opacity 0.25s;
+}
+
+.quiz-option:not(:disabled):hover {
+  border-color: var(--gold);
+  background: var(--gold-wash);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option__letter {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+
+.quiz-option.is-correct {
+  border-color: var(--gold);
+  background: var(--gold-wash);
+}
+
+.quiz-option.is-correct .quiz-option__letter {
+  border-color: var(--gold-deep);
+  background: var(--gold-deep);
+  color: var(--card);
+}
+
+.quiz-option.is-wrong {
+  border-color: var(--rose);
+  background: var(--rose-wash);
+}
+
+.quiz-option.is-wrong .quiz-option__letter {
+  border-color: var(--rose-deep);
+  background: var(--rose-deep);
+  color: var(--card);
+}
+
+.quiz-option.is-muted {
+  opacity: 0.55;
+}
+
+.quiz-feedback {
+  min-height: 5.5rem;
+  margin-top: 1.25rem;
+}
+
+.quiz-feedback__note {
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--rose);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--bg);
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+
+.quiz-feedback__note.is-correct {
+  border-left-color: var(--gold);
+}
+
+.quiz-feedback__note .hand {
+  color: var(--brown);
+}
+
+.quiz-card__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.quiz-result {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.quiz-result__score {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--text-soft);
+}
+
+.quiz-result__score strong {
+  font-size: clamp(4.5rem, 16vw, 6.5rem);
+  font-weight: 600;
+  color: var(--brown);
+}
+
+.quiz-result__hearts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  color: var(--rose);
+}
+
+.quiz-result__hearts span {
+  display: block;
+}
+
+.quiz-result__summary {
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.quiz-result .button-row {
+  margin-top: 1.25rem;
+}
+
+/* ── The letter ───────────────────────────────────────── */
+
+.letter-page {
+  position: relative;
+  background: radial-gradient(ellipse 80% 520px at 50% 320px, rgba(223, 169, 163, 0.18), transparent 70%);
+}
+
+.letter-page > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.letter-envelope {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.letter-envelope__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  /* headroom for the flap and the letter as they rise */
+  padding: clamp(7rem, 30vw, 10.5rem) 0 0.5rem;
+}
+
+.letter-envelope__sprig {
+  position: absolute;
+  bottom: 1.25rem;
+  width: clamp(54px, 13vw, 84px);
+}
+
+.letter-envelope__sprig--left {
+  right: 100%;
+  margin-right: -1.5rem;
+}
+
+.letter-envelope__sprig--right {
+  left: 100%;
+  margin-left: -1.5rem;
+}
+
+.letter-envelope__address {
+  font-size: 2rem;
+  color: var(--brown);
+}
+
+.letter-paper {
+  position: relative;
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(2rem, 7vw, 4rem) clamp(1.4rem, 7vw, 4rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-hand);
+  font-size: clamp(1.45rem, 4.4vw, 1.7rem);
+  line-height: 1.45;
+  color: var(--text);
+  outline: none;
+}
+
+.letter-paper__sprig {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: clamp(40px, 10vw, 64px);
+  opacity: 0.75;
+  transform: rotate(18deg);
+}
+
+.letter-paper__greeting {
+  padding-right: 3.5rem;
+  font-size: 1.3em;
+  font-weight: 600;
+  color: var(--brown);
+}
+
+.letter-paper__signoff {
+  margin-top: 1rem;
+}
+
+.letter-paper__signature {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.35em;
+  font-weight: 600;
+  color: var(--brown);
+}
+
+.letter-closing {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  text-align: center;
+}

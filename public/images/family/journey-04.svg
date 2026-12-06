@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Placeholder photo">
+  <rect width="1200" height="800" fill="#F6E7E2"/>
+  <circle cx="816" cy="240" r="88" fill="#C6A66B" opacity="0.55"/>
+  <path d="M0 544 C 264 432, 504 528, 720 480 S 1080 416, 1200 496 V 800 H 0 Z" fill="#EBCFC9"/>
+  <path d="M0 640 C 360 560, 660 672, 1200 584 V 800 H 0 Z" fill="#DFA9A3" opacity="0.7"/>
+  <rect x="24" y="24" width="1152" height="752" fill="none" stroke="#5C463A" stroke-opacity="0.28" stroke-width="2.4000000000000004" stroke-dasharray="11.200000000000001 9.600000000000001" rx="8"/>
+  <g transform="translate(600 376)" text-anchor="middle" fill="#5C463A">
+    <text y="-28.8" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="7.2" opacity="0.8">PLACEHOLDER PHOTO</text>
+    <text y="27.200000000000003" font-family="Georgia, 'Times New Roman', serif" font-size="49.6" font-style="italic">Journey 04</text>
+    <text y="73.60000000000001" font-family="Georgia, 'Times New Roman', serif" font-size="22.400000000000002" opacity="0.75">Replace with your own photograph</text>
+  </g>
+</svg>

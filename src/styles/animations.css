@@ -1,0 +1,116 @@
+/* Keyframes and decorative motion. Everything here is switched off for
+   visitors who ask their device to reduce motion (see the end of the file). */
+
+@keyframes float-up {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-8deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--heart-opacity, 0.4);
+  }
+  50% {
+    transform: translate3d(var(--sway, 18px), -55vh, 0) rotate(8deg);
+  }
+  88% {
+    opacity: var(--heart-opacity, 0.4);
+  }
+  100% {
+    transform: translate3d(0, -112vh, 0) rotate(-6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gentle-sway {
+  0%,
+  100% {
+    transform: rotate(var(--rest, 0deg));
+  }
+  50% {
+    transform: rotate(calc(var(--rest, 0deg) + 2.5deg));
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-hearts--contained {
+  position: absolute;
+}
+
+.floating-hearts__item {
+  position: absolute;
+  bottom: -40px;
+  color: var(--rose);
+  opacity: 0;
+  animation: float-up linear infinite;
+  will-change: transform, opacity;
+}
+
+.floating-hearts__item--gold {
+  color: var(--gold);
+}
+
+.heart-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.heart-burst > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--rose);
+}
+
+.heart-burst > span.is-gold {
+  color: var(--gold);
+}
+
+.sway {
+  transform: rotate(var(--rest, 0deg));
+  transform-origin: bottom center;
+  animation: gentle-sway 9s ease-in-out infinite;
+}
+
+.pulse {
+  animation: soft-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .floating-hearts {
+    display: none;
+  }
+}
